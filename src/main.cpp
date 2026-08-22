@@ -1,5 +1,5 @@
 #include <raylib.h>
-
+#include "grid.hpp"
 int main()
 {
     Color Grey = {29,29,19,255};
@@ -10,7 +10,8 @@ int main()
     
     InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, "Game of Life");
     SetTargetFPS(FPS);
-
+    Grid grid{WINDOW_WIDTH, WINDOW_HEIGHT, CELL_SIZE};
+    grid.SetValue(0, 0, 1);
     //simulation loop
     while(WindowShouldClose() == false)
     {
@@ -22,6 +23,7 @@ int main()
 
         BeginDrawing();
         ClearBackground(Grey);
+        grid.Draw();
         EndDrawing();
     }
 

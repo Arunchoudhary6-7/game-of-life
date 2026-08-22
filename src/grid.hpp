@@ -7,6 +7,8 @@ class Grid
         Grid(int width, int height, int cellsize)
         : rows(height/cellsize), columns(width/cellsize), cellsize(cellsize), cells(rows, std::vector<int>(columns, 0)) {};
         void Draw();
+
+        void SetValue(int row, int column, int value);
     private:
         int rows;
         int columns;
