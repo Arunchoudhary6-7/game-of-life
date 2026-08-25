@@ -4,14 +4,15 @@
 class Grid 
 {
     public:
-        Grid(int width, int height, int cellsize)
-        : rows(height/cellsize), columns(width/cellsize), cellsize(cellsize), cells(rows, std::vector<int>(columns, 0)) {};
+        Grid(int width, int height, int cellSize)
+        : rows(height/cellSize), columns(width/cellSize), cellSize(cellSize), cells(rows, std::vector<int>(columns, 0)) {};
         void Draw();
-
         void SetValue(int row, int column, int value);
+        int GetValue(int row, int column);
+       bool IsWithinBounds(int row, int column); 
     private:
         int rows;
         int columns;
-        int cellsize;
+        int cellSize;
         std::vector<std::vector<int>> cells;
 }; 
