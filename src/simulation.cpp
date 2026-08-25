@@ -37,35 +37,62 @@ int Simulation::CountLiveNeighbors(int row, int column)
 
 void Simulation::Update()
 {
-    for(int row = 0; row < grid.GetRows(); row++)
+    if(IsRunning())
     {
-        for(int column = 0; column < grid.GetColumns(); column++)
+        for(int row = 0; row < grid.GetRows(); row++)
         {
-            int LiveNeighbors = CountLiveNeighbors(row, column);
-            int CellValue = grid.GetValue(row, column);
-            if(CellValue == 1)
+            for(int column = 0; column < grid.GetColumns(); column++)
             {
-                if(LiveNeighbors > 3 || LiveNeighbors < 2)
+                int LiveNeighbors = CountLiveNeighbors(row, column);
+                int CellValue = grid.GetValue(row, column);
+                if(CellValue == 1)
                 {
-                    tempGrid.SetValue(row, column, 0);
+                    if(LiveNeighbors > 3 || LiveNeighbors < 2)
+                    {
+                        tempGrid.SetValue(row, column, 0);
+                    }
+                    else
+                    {
+                        tempGrid.SetValue(row, column, 1);
+                    }
                 }
                 else
                 {
-                    tempGrid.SetValue(row, column, 1);
-                }
-            }
-            else
-            {
-                if(LiveNeighbors == 3)
-                {
-                    tempGrid.SetValue(row, column, 1);
-                }
-                else
-                {
-                    tempGrid.SetValue(row, column, 0);
+                    if(LiveNeighbors == 3)
+                    {
+                        tempGrid.SetValue(row, column, 1);
+                    }
+                    else
+                    {
+                        tempGrid.SetValue(row, column, 0);
+                    }
                 }
             }
         }
+        grid = tempGrid;
     }
-    grid = tempGrid;
- }
+}
+
+void Simulation::ClearGrid()
+{
+    if(!IsRunning())
+    {
+        grid.Clear();
+    }
+}
+
+void Simulation::CreateRandomState()
+{
+    if(!IsRunning())
+    {
+        grid.FillRandom();
+    }
+}
+
+void Simulation::ToggleCell(int row, int collum)
+{
+    if(!IsRunning())
+    {
+        grid.ToggleCell(row, collum);
+    }
+}
