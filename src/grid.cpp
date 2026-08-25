@@ -38,3 +38,17 @@ bool Grid::IsWithinBounds(int row, int column)
     }
     return false;
 }
+
+void Grid::FillRandom()
+{
+    for (int row = 0; row < rows; row++)
+    {
+        for (int column = 0; column < columns; column++)
+        {
+            int randomvalue = GetRandomValue(0, 4);
+            cells[row][column] = (randomvalue == 4) ? 1 : 0;
+        }
+        
+    }
+    
+}
